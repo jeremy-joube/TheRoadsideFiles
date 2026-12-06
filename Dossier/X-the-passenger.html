@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title _msttexthash="765726" _msthash="0">The Roadside Files - Archives</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icon.png">
+  <!-- Fallback for older browsers -->
+  <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+  <!-- Apple Touch Icon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../icon.png">
+  <style>
+    
+    body {
+      
+      margin: 0;
+      
+      background:
+      #090909
+      url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+      
+      color: #d4c7a1;
+      
+      font-family: "Courier New", monospace;
+    }
+    a {
+      color: #e0c68d;
+      text-decoration: none;
+    }
+    
+    .site-title {
+      
+      color: #e0c68d;
+      
+      font-size: 52px;
+      
+      letter-spacing: 5px;
+      
+      margin: 0;
+      
+      text-transform: uppercase;
+    }
+    
+    .site-subtitle {
+      
+      color: #8e8266;
+      
+      margin-top: 8px;
+      
+      font-size: 13px;
+      
+      letter-spacing: 2px;
+    }
+    
+    /* ========================================= */
+    /* NAVIGATION */
+    /* ========================================= */
+    
+    nav {
+      
+      margin-top: 20px;
+    }
+    
+    
+    nav a:hover {
+      
+      background: #3a2c1f;
+      
+      color: white;
+    }
+    
+    /* ========================================= */
+    /* MAIN LAYOUT */
+    /* ========================================= */
+    
+    .container {
+      
+      display: grid;
+      
+      grid-template-columns: 320px 1fr;
+      
+      gap: 25px;
+      
+      padding: 25px;
+      
+      max-width: 1600px;
+      
+      margin: auto;
+    }
+    
+    /* ========================================= */
+    /* SIDEBAR */
+    /* ========================================= */
+    
+    .sidebar-box {
+      
+      background: #111;
+      
+      border: 2px solid #3e3428;
+      
+      padding: 18px;
+      
+      margin-bottom: 20px;
+      
+      box-shadow:
+      0 0 20px rgba(0,0,0,0.5);
+    }
+    
+    .sidebar-title {
+      
+      color: #d8b878;
+      
+      font-size: 18px;
+      
+      margin-bottom: 15px;
+      
+      letter-spacing: 3px;
+      
+      border-bottom: 1px solid #3e3428;
+      
+      padding-bottom: 10px;
+      
+      text-transform: uppercase;
+    }
+    
+    .sidebar-box p {
+      
+      color: #a89b82;
+      
+      line-height: 1.5;
+      
+      font-size: 13px;
+    }
+    
+    .sidebar-box ul {
+      
+      padding-left: 18px;
+    }
+    
+    .sidebar-box li {
+      
+      margin-bottom: 10px;
+      
+      color: #b9a27b;
+      
+      font-size: 13px;
+    }
+    
+    /* ========================================= */
+    /* ARTICLE */
+    /* ========================================= */
+    
+    .article {
+      
+      background: #111;
+      
+      border: 2px solid #3e3428;
+      
+      box-shadow:
+      0 0 25px rgba(0,0,0,0.6);
+      
+      overflow: hidden;
+      
+      position: relative;
+    }
+    
+    .article::before {
+      
+      content: "";
+      
+      position: absolute;
+      
+      inset: 0;
+      
+      background:
+      repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.015),
+      rgba(255,255,255,0.015) 1px,
+      transparent 1px,
+      transparent 3px
+      );
+      
+      pointer-events: none;
+    }
+    
+    .article-header {
+      
+      background: #2b2118;
+      
+      border-bottom: 1px solid #4d3c2a;
+      
+      padding: 20px;
+    }
+    
+    .article-category {
+      
+      display: inline-block;
+      
+      background: #3a2918;
+      
+      border: 1px solid #6a5438;
+      
+      padding: 5px 10px;
+      
+      font-size: 11px;
+      
+      margin-bottom: 15px;
+      
+      text-transform: uppercase;
+      
+      letter-spacing: 2px;
+    }
+    
+    .article-title {
+      
+      color: #efe2bc;
+      
+      font-size: 38px;
+      
+      margin: 0 0 15px 0;
+      
+      line-height: 1.2;
+    }
+    
+    .article-meta {
+      
+      color: #8e8266;
+      
+      font-size: 12px;
+      
+      letter-spacing: 1px;
+    }
+    
+    /* ========================================= */
+    /* ARTICLE BODY */
+    /* ========================================= */
+    
+    .article-body {
+      
+      padding: 30px;
+    }
+    
+    .article-body p {
+      
+      color: #b9ab8e;
+      
+      line-height: 1.8;
+      
+      margin-bottom: 22px;
+      
+      font-size: 15px;
+    }
+    
+    .article-body ul {
+      
+      color: #b9ab8e;
+      
+      line-height: 1.8;
+      
+      margin-bottom: 22px;
+      
+      font-size: 15px;
+    }
+    
+    .article-body h2 {
+      
+      color: #d8b878;
+      
+      margin-top: 35px;
+      
+      margin-bottom: 20px;
+      
+      letter-spacing: 2px;
+      
+      text-transform: uppercase;
+    }
+    
+    .article-image {
+      
+      width: 100%;
+      
+      height: 420px;
+      
+      object-fit: cover;
+      
+      border: 2px solid #3e3428;
+      
+      margin-bottom: 25px;
+      
+      filter:
+      brightness(0.85)
+      contrast(1.05)
+      saturate(0.7);
+    }
+    
+    .quote {
+      
+      border-left: 3px solid #5b4a32;
+      
+      padding-left: 20px;
+      
+      color: #d8b878;
+      
+      font-style: italic;
+      
+      margin: 30px 0;
+    }
+    
+    /* ========================================= */
+    /* FILE WARNING */
+    /* ========================================= */
+    
+    .warning-box {
+      
+      background: #170d0d;
+      
+      border: 1px solid #6b2f2f;
+      
+      padding: 15px;
+      
+      margin-top: 30px;
+      
+      color: #d49a9a;
+      
+      font-size: 13px;
+      
+      line-height: 1.6;
+    }
+    
+    
+    /* ========================================= */
+    /* MOBILE */
+    /* ========================================= */
+    
+    @media (max-width: 1000px) {
+      
+      .container {
+        
+        grid-template-columns: 1fr;
+      }
+      
+      .article-title {
+        
+        font-size: 28px;
+      }
+      
+      .article-image {
+        
+        height: 250px;
+      }
+    }
+    
+    
+    .resolved-tag{
+      float:left;
+      background:#3c8d40; 
+      color:#fff;
+      padding:4px 8px;
+      font-size:11px;
+      border-radius:3px;
+    }
+    
+    .video-archive {
+      margin-top: 30px;
+      padding: 18px 20px;
+      background: #0b0b0b;
+      border: 1px solid #4d3c2a;
+      position: relative;
+      box-shadow:
+      inset 0 0 15px rgba(0,0,0,0.5),
+      0 0 10px rgba(0,0,0,0.25);
+    }
+    
+    .video-archive::before {
+      content: "ARCHIVE // VIDEO";
+      display: block;
+      color: #76684f;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+    
+    .video-archive-title {
+      color: #d8b878;
+      font-size: 15px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+    
+    .video-archive-description {
+      color: #8e8266;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    
+    .video-archive-button {
+      display: inline-block;
+      padding: 9px 15px;
+      border: 1px solid #6a5438;
+      background: #17120e;
+      color: #d8b878;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+    
+    .video-archive-button:hover {
+      background: #3a2918;
+      border-color: #9b8053;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(216,184,120,0.15);
+    }
+    
+    .video-archive-button::before {
+      content: "▶ ";
+      font-size: 9px;
+    }
+    
+  </style>
+</head>
+
+<body>
+  
+  <!-- ========================================= -->
+  <!-- HEADER -->
+  <!-- ========================================= -->
+  <div id="header-placeholder"></div>
+  <!-- ========================================= -->
+  <!-- MAIN -->
+  <!-- ========================================= -->
+  
+  <div class="container">
+    
+    <!-- SIDEBAR -->
+    
+    <aside>
+      
+      <div class="sidebar-box">
+        
+        <div class="sidebar-title" _msttexthash="1937026" _msthash="8"> STATUT DE L’AFFAIRE </div>
+        
+        <p _msttexthash="10217246" _msthash="9"> L’enquête reste officiellement non résolue.</p>
+        
+      </div>
+      
+      
+      <div class="sidebar-box">
+        
+        <div class="sidebar-title" _msttexthash="302900" _msthash="15"> DERNIÈRE MISE À JOUR </div>
+        
+        <p _msttexthash="2398110" _msthash="16"> 6 décembre 2006 — 18h05 </p>
+        
+      </div>
+      
+    </aside>
+    
+    <!-- ARTICLE -->
+    
+    <main>
+      
+      <article class="article">
+        
+        <div class="article-header">
+          
+          <div class="article-category" _msttexthash="264615" _msthash="17">
+            The Passenger
+          </div>
+          
+          <h1 class="article-title" _msttexthash="2030301" _msthash="18"> Un voyage pour ceux qui regrettent une époque qu'ils n'ont peut-être jamais connue. (Colorado)</h1>
+          
+          <div class="article-meta" _msttexthash="3320200" _msthash="19"> Publié par <i>Anomyme</i> — 6 décembre 2006 </div>
+          
+        </div>
+        
+        <div class="article-body">
+          
+          <img class="article-image" src="The Silver Arrow.jpg" alt="Graves Manor" _mstalt="146809" _msthash="20">
+          
+          <p _msttexthash="68756831" _msthash="21"> Mesdames, Messieurs, amateurs d'élégance, de mystères et de choses que le monde moderne a eu la regrettable idée d'abandonner…</p>
+          
+          <p _msttexthash="51627602" _msthash="22">Permettez-moi de vous poser une question.</p>
+
+          <p _msttexthash="51627602" _msthash="22">Quand avez-vous pris le temps, pour la dernière fois, de voyager véritablement ?</p>
+            
+          <p _msttexthash="51627602" _msthash="22">Je ne parle pas de ces traversées modernes où l'on se précipite d'un quai à l'autre, les yeux rivés sur un écran lumineux, un café tiède à la main et l'esprit déjà arrivé avant même que le corps n'ait quitté la gare. Non, non, non ! Je parle du voyage avec un grand V. Celui où le départ constitue un événement, où le dîner se prolonge jusqu'à minuit et où chaque rencontre pourrait devenir le début d'une histoire extraordinaire.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Un voyage où l'on prend encore la peine de s'habiller pour le dîner. Où le champagne pétille dans les coupes de cristal. Où les conversations s'échangent à voix basse dans un salon de velours, tandis que le paysage défile derrière les fenêtres. Un voyage où, pour quelques heures, le monde extérieur cesse tout simplement d'exister.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">J'ai le plaisir - et le privilège - de vous annoncer la remise en circulation exceptionnelle du Silver Arrow.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Un train de luxe d'une autre époque, restauré avec un soin presque obsessionnel, dont les boiseries, les cuivres polis et les fauteuils de cuir ont conservé quelque chose que l'on ne fabrique plus : le goût du temps qui passe.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Pour cette traversée exceptionnelle, le Silver Arrow quittera Denver en direction de Salt Lake City, à travers les paysages majestueux des Rocheuses américaines. Montagnes enneigées, vallées silencieuses, forêts noyées de brume et tunnels creusés dans la pierre accompagneront notre périple.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">À bord, vous retrouverez le charme des grandes traversées ferroviaires d'antan :
+              <br>- Des voitures-lits privées, pour savourer le luxe discret des nuits en voyage.
+              <br>- Un wagon-restaurant, où notre chef vous proposera une cuisine digne des plus belles tables d'autrefois.
+              <br>- Un salon de réception, réservé aux conversations qui méritent un fauteuil confortable et un bon verre.
+              <br>- Une bibliothèque, pour ceux qui préfèrent la compagnie des livres à celle de leurs semblables.
+              <br>- Un wagon d'observation, idéal pour contempler les Rocheuses dans toute leur splendeur.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Et, naturellement, un service irréprochable. Je ne saurais tolérer moins.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Mais le Silver Arrow ne se résume pas à son confort. Car j'ai toujours estimé que les plus beaux voyages ne se mesurent ni en kilomètres ni en heures. Ils se mesurent aux rencontres qu'ils rendent possibles.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">C'est pourquoi j'ai personnellement veillé à réunir, pour cette traversée, une sélection de voyageurs dont les tempéraments, les expériences et les ambitions promettent des échanges… passionnants.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Des personnalités distinguées. Des esprits brillants. Quelques caractères plus difficiles, peut-être, mais que serait une bonne histoire sans un peu de friction ?</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Après tout, il faut bien quelques secrets pour alimenter une conversation. Et quelques inconnus pour lui donner du piquant.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Je vous recommande donc d'apporter votre plus beau costume, votre robe favorite, un bon livre et, si vous en possédez un, ce petit carnet dans lequel vous consignez les choses que vous préférez ne pas oublier. On ne sait jamais ce que l'on peut découvrir au détour d'un couloir, dans une conversation entendue par hasard ou derrière la porte d'une cabine.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Ah ! Et une dernière chose, avant que je ne vous abandonne à vos préparatifs.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Laissez vos téléphones de côté.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Non par principe, rassurez-vous. Je ne suis pas de ces nostalgiques qui considèrent chaque invention moderne comme une offense personnelle. Quoique…</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Disons simplement que le Silver Arrow est une invitation à retrouver le plaisir de se perdre un peu. De regarder son voisin plutôt que son écran. D'écouter une histoire sans chercher immédiatement à vérifier si elle est vraie.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Le monde moderne nous a offert le don d'être joignables à chaque instant. Je vous propose, pour une fois, le luxe de ne plus l'être.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Alors, mes chers futurs compagnons de voyage, préparez vos bagages.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Le train n'attendra pas éternellement.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Et je vous assure que vous ne voudriez manquer ce départ pour rien au monde.</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Avec toute ma considération, mon enthousiasme et une pointe d'impatience,</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Votre hôte et maître de cérémonie</p>
+            
+            <p _msttexthash="51627602" _msthash="22">Le Silver Arrow vous attend.</p>
+            
+          </div>
+          
+        </article>
+        
+      </div>
+    </main>
+    
+  </div>      
+  <div id="footer-placeholder"></div>
+</body></html>
+
+<script>
+  
+  fetch("../header.html")
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById("header-placeholder").innerHTML = data;
+  });
+  fetch("../footer.html")
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById("footer-placeholder").innerHTML = data;
+  });
+</script>
