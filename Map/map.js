@@ -77,7 +77,7 @@
             "",
 
             link:
-                "../Dossier/2-buffalo.html"
+            ""
 
         },
 
@@ -135,10 +135,10 @@
             "",
 
             link:
-                "../Dossier/X-the-passengers.html"
+                ""
 
         },
-
+        
         "mercy": {
 
             title: "Saint Mercy's",
@@ -149,7 +149,7 @@
             "",
 
             link:
-                "../Dossier/X-saint-mercy's.html"
+                ""
                 
         },
 
