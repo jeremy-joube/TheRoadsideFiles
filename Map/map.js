@@ -202,25 +202,25 @@
     const markerStyle = document.createElement("style");
     markerStyle.textContent = `
         .case-marker.completed::after {
-            border-color: #2e8b57;
+            border-color: #244B36;
         }
         .case-marker.completed:hover {
             box-shadow:
                 0 0 0 2px #d7c59b,
-                0 0 25px rgba(46,139,87,0.9);
+                0 0 25px rgba(36,75,54,0.9);
         }
     `;
     document.head.appendChild(markerStyle);
-
+    
     markers.forEach(marker => {
         const caseData = cases[marker.dataset.case];
         const completed = caseData && caseData.completed === true;
 
         if (completed) {
             marker.classList.add("completed");
-            marker.style.backgroundColor = "#2e8b57";
+            marker.style.backgroundColor = "#244B36";
             marker.style.boxShadow =
-                "0 0 0 2px rgba(40,30,20,0.8), 0 0 15px rgba(46,139,87,0.6)";
+                "0 0 0 2px rgba(36,75,54,0.8), 0 0 15px rgba(36,75,54,0.6)";
         }
 
         marker.addEventListener("click", function (event) {
