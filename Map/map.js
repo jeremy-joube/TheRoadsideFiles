@@ -29,6 +29,8 @@
 
             title: "The Horned Man",
 
+            completed: true,
+
             location: "Black Creek, Maryland",
 
             description:
@@ -42,6 +44,8 @@
         "rituel": {
 
             title: "Where Roads Meet",
+
+            completed: true,
 
             location: "Burlington, Vermont",
 
@@ -57,6 +61,8 @@
 
             title: "Welcome Home",
 
+            completed: true,
+
             location: "Hollow Graves, Vermont",
 
             description:
@@ -71,6 +77,8 @@
 
             title: "???",
 
+            completed: false,
+
             location: "Buffalo, New York",
 
             description:
@@ -80,10 +88,12 @@
             ""
 
         },
-
+        
         "ghost-rider": {
 
             title: "Riders on the Storm",
+
+            completed: false,
 
             location: "Tombstone, Arizona",
 
@@ -100,6 +110,8 @@
 
             title: "The Last Lap",
 
+            completed: false,
+
             location: "North Wilkesboro, Caroline du Nord",
 
             description:
@@ -115,6 +127,8 @@
 
             title: "Dead Men Don't Drown",
 
+            completed: true,
+
             location: "Nouvelle-Orléans, Louisiane",
 
             description:
@@ -128,6 +142,8 @@
         "train": {
 
             title: "The Passengers",
+
+            completed: false,
 
             location: "Denver, Colorado",
 
@@ -143,6 +159,8 @@
 
             title: "Saint Mercy's",
 
+            completed: false,
+
             location: "Limington, Maine",
 
             description:
@@ -157,6 +175,8 @@
         "dragon": {
 
             title: "Last Exit to Chicago",
+
+            completed: false,
 
             location: "Chicago, Illinois",
 
@@ -174,8 +194,34 @@
     const markers =
         document.querySelectorAll(".case-marker");
 
+    /*
+     * COULEUR DES MARQUEURS
+     * Dans la fiche "cases" ci-dessus, passez completed à true
+     * pour afficher la session en vert, ou false pour la laisser en rouge.
+     */
+    const markerStyle = document.createElement("style");
+    markerStyle.textContent = `
+        .case-marker.completed::after {
+            border-color: #2e8b57;
+        }
+        .case-marker.completed:hover {
+            box-shadow:
+                0 0 0 2px #d7c59b,
+                0 0 25px rgba(46,139,87,0.9);
+        }
+    `;
+    document.head.appendChild(markerStyle);
 
     markers.forEach(marker => {
+        const caseData = cases[marker.dataset.case];
+        const completed = caseData && caseData.completed === true;
+
+        if (completed) {
+            marker.classList.add("completed");
+            marker.style.backgroundColor = "#2e8b57";
+            marker.style.boxShadow =
+                "0 0 0 2px rgba(40,30,20,0.8), 0 0 15px rgba(46,139,87,0.6)";
+        }
 
         marker.addEventListener("click", function (event) {
 
