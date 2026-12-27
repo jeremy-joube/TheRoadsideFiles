@@ -59,17 +59,24 @@
 
         "welcome-home": {
 
-            title: "Welcome Home",
-
-            completed: true,
-
-            location: "Hollow Graves, Vermont",
-
-            description:
-                "",
-
-            link:
-                "../Dossier/1-welcome-home.html"
+            // Plusieurs dossiers peuvent partager ce même point sur la carte.
+            // Chaque dossier conserve son titre, son lieu et son bouton « Lire le dossier ».
+            articles: [
+                {
+                    title: "Welcome Home",
+                    completed: true,
+                    location: "Hollow Graves, Vermont",
+                    description: "",
+                    link: "../Dossier/1-welcome-home.html"
+                },
+                {
+                    title: "Wolfbane",
+                    completed: false,
+                    location: "Hollow Graves, Vermont",
+                    description: "",
+                    link: "../Dossier/P02-wolfbane.html"
+                }
+            ]
                 
         },
 
@@ -214,7 +221,11 @@
     
     markers.forEach(marker => {
         const caseData = cases[marker.dataset.case];
-        const completed = caseData && caseData.completed === true;
+        const markerArticles = caseData && Array.isArray(caseData.articles)
+            ? caseData.articles
+            : (caseData ? [caseData] : []);
+        // Un point multi-dossiers passe au vert uniquement si tous ses dossiers sont terminés.
+        const completed = markerArticles.length > 0 && markerArticles.every(article => article.completed === true);
 
         if (completed) {
             marker.classList.add("completed");
@@ -246,63 +257,101 @@
             }
 
 
-            title.textContent =
-                selectedCase.title;
+            const articles = Array.isArray(selectedCase.articles)
+                ? selectedCase.articles
+                : [selectedCase];
 
-            location.textContent =
-                selectedCase.location;
+            // Garder le formalisme historique : titre, lieu, description et bouton pour chaque dossier.
+            if (articles.length > 1) {
+                info.replaceChildren();
+                articles.forEach((article, index) => {
+                    if (index > 0) {
+                        const separator = document.createElement("hr");
+                        separator.style.cssText = "border:0;border-top:1px solid #514735;margin:16px 0;";
+                        info.appendChild(separator);
+                    }
 
-            description.textContent =
-                selectedCase.description;
+                    const articleTitle = document.createElement("h2");
+                    articleTitle.textContent = article.title || "Dossier sans titre";
+                    info.appendChild(articleTitle);
 
-            link.href =
-                selectedCase.link;
+                    const articleLocation = document.createElement("div");
+                    articleLocation.className = "location";
+                    articleLocation.textContent = article.location || "Lieu non précisé";
+                    info.appendChild(articleLocation);
 
+                    if (article.description) {
+                        const articleDescription = document.createElement("p");
+                        articleDescription.textContent = article.description;
+                        info.appendChild(articleDescription);
+                    }
 
-            const mapRect =
-                map.getBoundingClientRect();
+                    const articleLink = document.createElement("a");
+                    articleLink.textContent = "LIRE LE DOSSIER";
+                    articleLink.href = article.link || "#";
+                    articleLink.target = "_self";
+                    if (!article.link) {
+                        articleLink.style.opacity = "0.45";
+                        articleLink.setAttribute("aria-disabled", "true");
+                        articleLink.addEventListener("click", event => event.preventDefault());
+                    }
+                    info.appendChild(articleLink);
+                });
+            } else {
+                const article = articles[0];
+                // Pour les lieux à dossier unique, on conserve exactement la fiche existante.
+                info.replaceChildren();
+                const articleTitle = document.createElement("h2");
+                articleTitle.id = "caseTitle";
+                articleTitle.textContent = article.title || "Dossier sans titre";
+                info.appendChild(articleTitle);
 
-            const markerRect =
-                marker.getBoundingClientRect();
+                const articleLocation = document.createElement("div");
+                articleLocation.className = "location";
+                articleLocation.id = "caseLocation";
+                articleLocation.textContent = article.location || "Lieu non précisé";
+                info.appendChild(articleLocation);
 
+                const articleDescription = document.createElement("p");
+                articleDescription.id = "caseDescription";
+                articleDescription.textContent = article.description || "";
+                info.appendChild(articleDescription);
 
-            let x =
-                markerRect.left -
-                mapRect.left +
-                25;
-
-            let y =
-                markerRect.top -
-                mapRect.top;
-
-
-            if (x + 320 > mapRect.width) {
-
-                x =
-                    markerRect.left -
-                    mapRect.left -
-                    340;
-
+                const articleLink = document.createElement("a");
+                articleLink.id = "caseLink";
+                articleLink.textContent = "LIRE LE DOSSIER";
+                articleLink.href = article.link || "#";
+                articleLink.target = "_self";
+                if (!article.link) {
+                    articleLink.style.opacity = "0.45";
+                    articleLink.setAttribute("aria-disabled", "true");
+                    articleLink.addEventListener("click", event => event.preventDefault());
+                }
+                info.appendChild(articleLink);
             }
-
-
-            if (y + 200 > mapRect.height) {
-
-                y =
-                    mapRect.height -
-                    220;
-
-            }
-
-
-            info.style.left =
-                x + "px";
-
-            info.style.top =
-                y + "px";
-
 
             info.classList.add("active");
+
+            const mapRect = map.getBoundingClientRect();
+            const markerRect = marker.getBoundingClientRect();
+            const popupWidth = info.offsetWidth;
+            const popupHeight = info.offsetHeight;
+
+            let x = markerRect.left - mapRect.left + 25;
+            let y = markerRect.top - mapRect.top;
+
+            if (x + popupWidth > mapRect.width) {
+                x = markerRect.left - mapRect.left - popupWidth - 10;
+            }
+            x = Math.max(0, Math.min(x, mapRect.width - popupWidth));
+
+            if (y + popupHeight > mapRect.height) {
+                y = mapRect.height - popupHeight - 10;
+            }
+            y = Math.max(0, y);
+
+            info.style.left = x + "px";
+            info.style.top = y + "px";
 
         });
 
