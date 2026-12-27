@@ -12,7 +12,7 @@
         const description = document.getElementById("caseDescription");
         const link = document.getElementById("caseLink");
     
-        if (!map) {
+    if (!map) {
             console.error("Erreur : #map introuvable.");
             return;
         }
@@ -37,7 +37,7 @@
                 "",
 
             link:
-                "../Dossier/0-the-horned-man.html"
+                "../Dossier/E00-the-horned-man.html"
 
         },
 
@@ -53,7 +53,7 @@
                 "",
 
             link:
-                "../Dossier/0-where-roads-meet.html"
+                "../Dossier/P00-where-roads-meet.html"
 
         },
 
@@ -67,7 +67,7 @@
                     completed: true,
                     location: "Hollow Graves, Vermont",
                     description: "",
-                    link: "../Dossier/1-welcome-home.html"
+                    link: "../Dossier/P01-welcome-home.html"
                 },
                 {
                     title: "Wolfbane",
@@ -108,7 +108,7 @@
                 "",
 
             link:
-                "../Dossier/X-riders-on-the-storm.html"
+                "../Dossier/EXX-riders-on-the-storm.html"
 
         },
 
@@ -125,7 +125,7 @@
                 "",
 
             link:
-                "../Dossier/X-the-last-lap.html"
+                "../Dossier/EXX-the-last-lap.html"
 
         },
 
@@ -142,7 +142,7 @@
                 "",
 
             link:
-                "../Dossier/X-dead-men-dont-drown.html"
+                "../Dossier/E01-dead-men-dont-drown.html"
 
         },
 
@@ -158,7 +158,7 @@
             "",
 
             link:
-                "../Dossier/X-the-passenger.html"
+                "../Dossier/EXX-the-passenger.html"
                 
         },
         
@@ -174,7 +174,7 @@
             "",
 
             link:
-                "../Dossier/X-saint-mercy.html"
+                "../Dossier/EXX-saint-mercy.html"
                 
         },
 
@@ -191,7 +191,7 @@
                 "",
 
             link:
-                "../Dossier/X-the-last-exit-to-chicago.html"
+                "../Dossier/EXX-the-last-exit-to-chicago.html"
 
         }
 
@@ -233,7 +233,7 @@
             marker.style.boxShadow =
                 "0 0 0 2px rgba(36,75,54,0.8), 0 0 15px rgba(36,75,54,0.6)";
         }
-
+        
         marker.addEventListener("click", function (event) {
 
             event.stopPropagation();
