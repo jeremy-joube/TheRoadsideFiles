@@ -82,7 +82,7 @@
 
         "buffalo": {
 
-            title: "???",
+            title: "The Devil You Remember",
 
             completed: false,
 
